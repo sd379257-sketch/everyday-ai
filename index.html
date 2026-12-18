@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVERYDAY AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#101426;color:white;
+}
+header{
+ padding:22px;background:#191f38;
+ border-bottom:1px solid #303955;
+}
+.logo{font-size:25px;font-weight:bold;color:#9b9aff}
+header p{color:#bdc5df;margin-bottom:0}
+main{max-width:750px;margin:auto;padding:20px}
+h2{margin-top:28px}
+.welcome{
+ background:linear-gradient(135deg,#5146c8,#277fba);
+ padding:25px;border-radius:18px;
+}
+.welcome h1{font-size:27px}
+.welcome p{line-height:1.5}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.card{
+ background:#1c2440;padding:18px;
+ border-radius:15px;border:1px solid #303955;
+}
+.card .emoji{font-size:27px}
+.card p{color:#c2c9df;font-size:14px}
+input{
+ width:100%;padding:15px;border-radius:12px;
+ border:1px solid #536080;background:#1c2440;
+ color:white;font-size:16px;margin-top:10px;
+}
+button{
+ background:#8175f5;color:white;border:0;
+ padding:14px;border-radius:11px;
+ font-size:15px;font-weight:bold;margin-top:10px;
+ cursor:pointer;
+}
+#answer{
+ background:#1c2440;padding:15px;border-radius:12px;
+ margin-top:12px;line-height:1.5;display:none;
+}
+footer{text-align:center;color:#aab2cc;padding:25px}
+@media(max-width:420px){
+ .grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ EVERYDAY AI</div>
+ <p>One app. Many needs. Every day.</p>
+</header>
+<main>
+ <section class="welcome">
+  <h1>Your everyday helper.</h1>
+  <p>Learn, plan, organise and discover something new. Your day starts here!</p>
+ </section>
+
+ <h2>What would you like to do?</h2>
+ <section class="grid">
+  <div class="card">
+   <div class="emoji">🎓</div>
+   <b>Student Zone</b>
+   <p>Study, learn and practise.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🤖</div>
+   <b>AI Assistant</b>
+   <p>Get help with everyday questions.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">📅</div>
+   <b>Daily Planner</b>
+   <p>Organise your day.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">📝</div>
+   <b>My Notes</b>
+   <p>Keep useful notes and ideas.</p>
+  </div>
+ </section>
+
+ <h2>Ask Everyday AI</h2>
+ <p>Try our first demonstration question box:</p>
+ <input id="question" placeholder="Type your question here...">
+ <button onclick="askDemo()">Ask a question</button>
+ <div id="answer"></div>
+ <p style="color:#aab2cc;font-size:12px">
+ This is an early design preview. The real AI connection comes later.
+ </p>
+</main>
+<footer>EVERYDAY AI © 2026</footer>
+<script>
+function askDemo(){
+ const q=document.getElementById("question").value.trim();
+ const a=document.getElementById("answer");
+ if(!q){a.style.display="block";a.textContent="Please type a question first.";return;}
+ a.style.display="block";
+ a.textContent="Your question: "+q+" — Our real AI assistant will be connected in a later development step.";
+}
+</script>
+</body>
+  </html>
+   
