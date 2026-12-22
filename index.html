@@ -7,108 +7,185 @@
 <title>EVERYDAY AI</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;font-family:Arial,sans-serif;
- background:#101426;color:white;
-}
-header{
- padding:22px;background:#191f38;
- border-bottom:1px solid #303955;
-}
-.logo{font-size:25px;font-weight:bold;color:#9b9aff}
+body{margin:0;font-family:Arial,sans-serif;background:#101426;color:white}
+header{padding:22px;background:#191f38;border-bottom:1px solid #303955}
+.logo{font-size:25px;font-weight:bold;color:#8ebaff}
 header p{color:#bdc5df;margin-bottom:0}
 main{max-width:750px;margin:auto;padding:20px}
 h2{margin-top:28px}
-.welcome{
- background:linear-gradient(135deg,#5146c8,#277fba);
- padding:25px;border-radius:18px;
-}
-.welcome h1{font-size:27px}
-.welcome p{line-height:1.5}
-.grid{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
-}
-.card{
- background:#1c2440;padding:18px;
- border-radius:15px;border:1px solid #303955;
-}
-.card .emoji{font-size:27px}
-.card p{color:#c2c9df;font-size:14px}
-input{
- width:100%;padding:15px;border-radius:12px;
- border:1px solid #536080;background:#1c2440;
- color:white;font-size:16px;margin-top:10px;
-}
-button{
- background:#8175f5;color:white;border:0;
- padding:14px;border-radius:11px;
- font-size:15px;font-weight:bold;margin-top:10px;
- cursor:pointer;
-}
-#answer{
- background:#1c2440;padding:15px;border-radius:12px;
- margin-top:12px;line-height:1.5;display:none;
-}
-footer{text-align:center;color:#aab2cc;padding:25px}
-@media(max-width:420px){
- .grid{grid-template-columns:1fr 1fr}
-}
+.card{background:#1b2340;padding:18px;border:1px solid #303955;border-radius:14px;margin:14px 0}
+button{background:#3979ed;color:white;border:0;border-radius:9px;padding:12px 16px;font-size:15px;margin:5px;cursor:pointer}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#0d1327;color:white;border:1px solid #465477;border-radius:9px;font-size:16px}
+textarea{min-height:90px}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin-top:15px}
+nav button{background:#303955}
+small{color:#aab2cc}
+section{display:none}
+section.active{display:block}
+.item{padding:10px;border-bottom:1px solid #303955}
+footer{text-align:center;padding:25px;color:#aab2cc}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">✦ EVERYDAY AI</div>
- <p>One app. Many needs. Every day.</p>
+<div class="logo">EVERYDAY AI ✨</div>
+<p>Your everyday companion for learning, planning and ideas.</p>
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('planner')">Planner</button>
+<button onclick="showPage('notes')">Notes</button>
+<button onclick="showPage('study')">Study</button>
+<button onclick="showPage('ask')">Ask AI</button>
+</nav>
 </header>
+
 <main>
- <section class="welcome">
-  <h1>Your everyday helper.</h1>
-  <p>Learn, plan, organise and discover something new. Your day starts here!</p>
- </section>
+<section id="home" class="active">
+<h2>Welcome to your day 👋</h2>
+<div class="card">
+<h3>Make today count!</h3>
+<p>Plan your day, save ideas and keep learning.</p>
+<button onclick="showPage('planner')">Open my planner</button>
+</div>
+<div class="card">
+<h3>My Notes 📝</h3>
+<p>Keep useful notes and ideas in one place.</p>
+<button onclick="showPage('notes')">Open notes</button>
+</div>
+<div class="card">
+<h3>Study Corner 📚</h3>
+<p>Build your knowledge one step at a time.</p>
+<button onclick="showPage('study')">Start learning</button>
+</div>
+</section>
 
- <h2>What would you like to do?</h2>
- <section class="grid">
-  <div class="card">
-   <div class="emoji">🎓</div>
-   <b>Student Zone</b>
-   <p>Study, learn and practise.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">🤖</div>
-   <b>AI Assistant</b>
-   <p>Get help with everyday questions.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">📅</div>
-   <b>Daily Planner</b>
-   <p>Organise your day.</p>
-  </div>
-  <div class="card">
-   <div class="emoji">📝</div>
-   <b>My Notes</b>
-   <p>Keep useful notes and ideas.</p>
-  </div>
- </section>
+<section id="planner">
+<h2>Daily Planner 📅</h2>
+<div class="card">
+<input id="task" placeholder="Enter a task">
+<button onclick="addTask()">Add task</button>
+<div id="tasks"></div>
+</div>
+</section>
 
- <h2>Ask Everyday AI</h2>
- <p>Try our first demonstration question box:</p>
- <input id="question" placeholder="Type your question here...">
- <button onclick="askDemo()">Ask a question</button>
- <div id="answer"></div>
- <p style="color:#aab2cc;font-size:12px">
- This is an early design preview. The real AI connection comes later.
- </p>
+<section id="notes">
+<h2>My Notes 📝</h2>
+<div class="card">
+<textarea id="note" placeholder="Write your ideas here..."></textarea>
+<button onclick="saveNote()">Save note</button>
+<div id="savedNotes"></div>
+</div>
+<small>Notes are stored in this browser on this device. Avoid saving passwords or private information.</small>
+</section>
+
+<section id="study">
+<h2>Study Corner 📚</h2>
+<div class="card">
+<h3>Learn something new</h3>
+<p>Choose a subject and write down what you want to understand.</p>
+<input id="subject" placeholder="Example: Mathematics">
+<textarea id="topic" placeholder="What topic do you want to learn?"></textarea>
+<button onclick="studyDemo()">Continue</button>
+<div id="studyResult"></div>
+</div>
+</section>
+
+<section id="ask">
+<h2>Ask Everyday AI ✨</h2>
+<div class="card">
+<p>What would you like help with today?</p>
+<input id="question" placeholder="Type your question...">
+<button onclick="askDemo()">Ask a question</button>
+<div id="answer"></div>
+<p><small>This is a demonstration. A real AI service will be connected in a later development step.</small></p>
+</div>
+</section>
 </main>
+
 <footer>EVERYDAY AI © 2026</footer>
+
 <script>
-function askDemo(){
- const q=document.getElementById("question").value.trim();
- const a=document.getElementById("answer");
- if(!q){a.style.display="block";a.textContent="Please type a question first.";return;}
- a.style.display="block";
- a.textContent="Your question: "+q+" — Our real AI assistant will be connected in a later development step.";
+function showPage(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
 }
+
+function addTask(){
+let input=document.getElementById("task");
+if(!input.value.trim())return;
+let tasks=JSON.parse(localStorage.getItem("everydayTasks")||"[]");
+tasks.push(input.value.trim());
+localStorage.setItem("everydayTasks",JSON.stringify(tasks));
+input.value="";
+renderTasks();
+}
+
+function renderTasks(){
+let tasks=JSON.parse(localStorage.getItem("everydayTasks")||"[]");
+document.getElementById("tasks").innerHTML="";
+tasks.forEach((t,i)=>{
+let div=document.createElement("div");
+div.className="item";
+let label=document.createElement("span");
+label.textContent=t+" ";
+let del=document.createElement("button");
+del.textContent="Done";
+del.onclick=()=>{
+tasks.splice(i,1);
+localStorage.setItem("everydayTasks",JSON.stringify(tasks));
+renderTasks();
+};
+div.append(label,del);
+document.getElementById("tasks").append(div);
+});
+}
+
+function saveNote(){
+let input=document.getElementById("note");
+if(!input.value.trim())return;
+let notes=JSON.parse(localStorage.getItem("everydayNotes")||"[]");
+notes.push(input.value.trim());
+localStorage.setItem("everydayNotes",JSON.stringify(notes));
+input.value="";
+renderNotes();
+}
+
+function renderNotes(){
+let notes=JSON.parse(localStorage.getItem("everydayNotes")||"[]");
+let area=document.getElementById("savedNotes");
+area.innerHTML="";
+notes.forEach((n,i)=>{
+let div=document.createElement("div");
+div.className="item";
+let p=document.createElement("p");
+p.textContent=n;
+let del=document.createElement("button");
+del.textContent="Delete";
+del.onclick=()=>{
+notes.splice(i,1);
+localStorage.setItem("everydayNotes",JSON.stringify(notes));
+renderNotes();
+};
+div.append(p,del);
+area.append(div);
+});
+}
+
+function askDemo(){
+let q=document.getElementById("question").value.trim();
+let a=document.getElementById("answer");
+a.textContent=q?"Demo received: "+q+". Real AI connection is still needed.":"Please type a question first.";
+}
+
+function studyDemo(){
+let s=document.getElementById("subject").value.trim();
+let t=document.getElementById("topic").value.trim();
+document.getElementById("studyResult").textContent=
+s&&t?"Your study topic: "+s+" — "+t+". The AI tutor will be connected in a later step.":"Please enter a subject and topic.";
+}
+
+renderTasks();
+renderNotes();
 </script>
 </body>
-  </html>
-   
+</html>
